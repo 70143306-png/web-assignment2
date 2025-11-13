@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Rental App</title>
+
+  <!-- Tailwind & FontAwesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/619/619034.png" type="image/png">
+
+
+  <!-- Flowbite (optional) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.7.0/flowbite.min.css" rel="stylesheet">
+
+  <!-- Dark Mode Overrides -->
+  <style>
+    /* base dark theme */
+    body.dark { background-color: #0f172a; color: #e6eef8; transition: background 0.25s, color 0.25s; }
+
+    /* override common light classes when dark mode is active */
+    .dark .bg-white { background-color: #0b1220 !important; }
+    .dark .bg-gray-100 { background-color: #071126 !important; }
+    .dark .text-gray-700 { color: #e2e8f0 !important; }
+    .dark .text-gray-600 { color: #cbd5e1 !important; }
+    .dark .text-gray-500 { color: #94a3b8 !important; }
+    .dark .border-gray-300 { border-color: #334155 !important; }
+    .dark input, .dark select, .dark textarea, .dark button { background-color: #0b1220 !important; color: #e6eef8 !important; }
+    .dark .shadow, .dark .shadow-lg { box-shadow: 0 6px 18px rgba(2,6,23,0.6) !important; }
+    .dark header.bg-blue-600 { background-image: linear-gradient(90deg,#06202f,#0e1f2d) !important; }
+    .dark .ribbon { filter: brightness(0.95); }
+    .dark .modal { background: rgba(2,6,23,0.7); }
+  </style>
+</head>
+<body class="bg-gray-50 transition-colors duration-300">
+
+<!-- Navbar -->
+<nav class="bg-white shadow fixed w-full z-50 top-0">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-2">
+        <img src="https://cdn-icons-png.flaticon.com/512/619/619034.png" class="w-10 h-10" alt="logo">
+        <span class="font-bold text-xl text-blue-700">RentEasy</span>
+      </a>
+
+    <!-- Links -->
+    <div class="hidden md:flex gap-3 items-center">
+      <a href="index.html" class="text-blue-600 font-semibold text-sm">Home</a>
+      <a href="about.html" class="hover:text-blue-600 text-sm">About</a>
+      <a href="contact.html" class="hover:text-blue-600 text-sm">Contact</a>
+    </div>
+
+    <!-- Right Side: Theme + Auth buttons -->
+    <div class="flex items-center gap-1">
+      <button id="themeToggle" class="border-2 px-2 py-1 rounded text-xs flex items-center hover:bg-gray-100 transition" aria-label="Toggle theme">
+        <i id="themeIcon" class="fas fa-moon text-xs"></i>
+      </button>
+
+      <a href="signin.html" class="hidden md:inline-block border-2 px-2 py-1 rounded text-sm">Sign In</a>
+      <a href="signup.html" class="hidden md:inline-block bg-blue-600 text-white px-2 py-1 rounded text-sm">Sign Up</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="bg-blue-600 text-white py-20 mt-16"> <!-- mt-16 so content doesn't sit under fixed navbar -->
+  <div class="max-w-7xl mx-auto px-4 text-center">
+    <h1 class="text-4xl md:text-6xl font-bold mb-4">About RentalApp</h1>
+    <p class="text-lg md:text-xl">Connecting people with their dream homes efficiently and reliably.</p>
+  </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="max-w-7xl mx-auto px-4 py-12">
+  <div class="grid md:grid-cols-2 gap-8 items-center">
+    <div>
+      <h2 class="text-3xl font-bold mb-4">Our Mission</h2>
+      <p class="text-gray-700 mb-6">To simplify the rental experience by providing accurate listings and seamless communication between landlords and tenants.</p>
+      <h2 class="text-3xl font-bold mb-4">Our Vision</h2>
+      <p class="text-gray-700">To be the most trusted platform for rentals, ensuring happiness and comfort for our users.</p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" alt="Rental App" class="rounded shadow-lg w-full">
+  </div>
+</section>
+
+<!-- Team Members -->
+<section class="bg-gray-100 py-12">
+  <div class="max-w-7xl mx-auto px-4 text-center">
+    <h2 class="text-3xl font-bold mb-8">Meet Our Team</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded shadow p-6 hover:scale-105 transition">
+        <img src="https://source.unsplash.com/150x150/?man" alt="Ali Ahmad" class="rounded-full mx-auto mb-4">
+        <h3 class="font-semibold text-xl">Ali Ahmad</h3>
+        <p class="text-gray-600">CEO & Founder</p>
+      </div>
+      <div class="bg-white rounded shadow p-6 hover:scale-105 transition">
+        <img src="https://source.unsplash.com/150x150/?woman" alt="Sara Khan" class="rounded-full mx-auto mb-4">
+        <h3 class="font-semibold text-xl">Sara Khan</h3>
+        <p class="text-gray-600">Marketing Head</p>
+      </div>
+      <div class="bg-white rounded shadow p-6 hover:scale-105 transition">
+        <img src="https://source.unsplash.com/150x150/?man,glasses" alt="Bilal Ahmed" class="rounded-full mx-auto mb-4">
+        <h3 class="font-semibold text-xl">Bilal Ahmed</h3>
+        <p class="text-gray-600">Lead Developer</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills & Progress -->
+<section class="max-w-7xl mx-auto px-4 py-12">
+  <h2 class="text-3xl font-bold mb-6 text-center">Our Skills</h2>
+  <div class="space-y-4">
+    <div>
+      <div class="flex justify-between mb-1">
+        <span>Web Development</span>
+        <span>95%</span>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full h-4">
+        <div class="bg-blue-600 h-4 rounded-full" style="width:95%"></div>
+      </div>
+    </div>
+    <div>
+      <div class="flex justify-between mb-1">
+        <span>Marketing</span>
+        <span>90%</span>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full h-4">
+        <div class="bg-blue-600 h-4 rounded-full" style="width:90%"></div>
+      </div>
+    </div>
+    <div>
+      <div class="flex justify-between mb-1">
+        <span>Customer Support</span>
+        <span>85%</span>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full h-4">
+        <div class="bg-blue-600 h-4 rounded-full" style="width:85%"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="bg-blue-50 py-12">
+  <div class="max-w-7xl mx-auto px-4 text-center">
+    <h2 class="text-3xl font-bold mb-8">Client Feedback</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded shadow">
+        <p class="text-gray-600 mb-4">“RentalApp made renting easy and stress-free.”</p>
+        <p class="font-semibold">Ahmed Ali</p>
+      </div>
+      <div class="bg-white p-6 rounded shadow">
+        <p class="text-gray-600 mb-4">“The listings are accurate and detailed, highly recommend!”</p>
+        <p class="font-semibold">Fatima Noor</p>
+      </div>
+      <div class="bg-white p-6 rounded shadow">
+        <p class="text-gray-600 mb-4">“Quick response and excellent service.”</p>
+        <p class="font-semibold">Hassan Raza</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-white py-6 mt-12 shadow-inner">
+  <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+    <p class="text-gray-600">&copy; 2025 RentalApp. All rights reserved.</p>
+    <div class="space-x-4">
+      <a href="#" class="text-gray-600 hover:text-blue-600">Facebook</a>
+      <a href="#" class="text-gray-600 hover:text-blue-600">Twitter</a>
+      <a href="#" class="text-gray-600 hover:text-blue-600">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Flowbite script (optional) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.7.0/flowbite.min.js"></script>
+
+<!-- Dark Mode Script (defensive) -->
+<script>
+  (function(){
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const body = document.body;
+
+    // initialize from localStorage
+    const saved = localStorage.getItem("theme");
+    if (saved === "dark") {
+      body.classList.add("dark");
+      if (themeIcon) themeIcon.classList.replace("fa-moon","fa-sun");
+    }
+
+    if (!themeToggle) return;
+    themeToggle.addEventListener("click", () => {
+      body.classList.toggle("dark");
+      const isDark = body.classList.contains("dark");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+      if (themeIcon) {
+        themeIcon.classList.replace(isDark ? "fa-moon" : "fa-sun", isDark ? "fa-sun" : "fa-moon");
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>

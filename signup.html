@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RentEasy – Sign Up</title>
+
+  <!-- Tailwind & FontAwesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+        <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/619/619034.png" type="image/png">
+
+
+  <!-- 🌗 Dark-Mode Colors -->
+  <style>
+    body.dark {
+      background-color:#0f172a;
+      color:#f1f5f9;
+      transition:background 0.3s,color 0.3s;
+    }
+    .dark .bg-white {background-color:#1e293b!important;}
+    .dark .text-gray-800 {color:#e2e8f0!important;}
+    .dark .text-gray-600 {color:#cbd5e1!important;}
+    .dark .border {border-color:#334155!important;}
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 transition-colors duration-300">
+<!-- 🔝 Navbar -->
+<nav class="bg-white dark:bg-slate-800 shadow fixed w-full top-0 z-50 transition-colors duration-300">
+  <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+    <a href="index.html" class="flex items-center gap-2">
+      <img src="https://cdn-icons-png.flaticon.com/512/619/619034.png" class="w-10 h-10" alt="RentEasy">
+      <span class="font-bold text-xl text-blue-700 dark:text-blue-400">RentEasy</span>
+    </a>
+    <div class="hidden md:flex gap-6">
+      <a href="index.html" class="text-blue-600 font-semibold dark:text-blue-400">Home</a>
+      <a href="about.html" class="hover:text-blue-600 dark:hover:text-blue-400">About</a>
+      <a href="contact.html" class="hover:text-blue-600 dark:hover:text-blue-400">Contact</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <!-- 🌙 Toggle -->
+      <button id="themeToggle"
+              class="border px-3 py-2 rounded text-sm flex items-center gap-2 hover:bg-gray-100 dark:hover:bg-slate-700 transition">
+        <i id="themeIcon" class="fas fa-moon"></i><span>Mode</span>
+      </button>
+      <a href="signin.html"
+         class="border px-4 py-2 rounded dark:border-gray-600 dark:text-gray-100">Sign In</a>
+    </div>
+  </div>
+</nav>
+
+<!-- 🌈 Sign-Up Form -->
+<section class="flex items-center justify-center min-h-screen bg-gradient-to-r from-blue-100 to-green-100 dark:from-slate-900 dark:to-slate-800 pt-24 pb-10">
+  <div class="bg-white dark:bg-slate-800 shadow-xl rounded-xl p-8 w-full max-w-md">
+    <h2 class="text-3xl font-bold text-center mb-6 text-gray-800 dark:text-gray-100">
+      Create Your Account
+    </h2>
+    <form id="signupForm" class="space-y-5">
+      <div>
+        <label class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Full Name</label>
+        <input type="text" id="name" required
+               class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-2
+                      focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                      bg-white dark:bg-slate-700 dark:text-gray-100" />
+      </div>
+      <div>
+        <label class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Email</label>
+        <input type="email" id="email" required
+               class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-2
+                      focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                      bg-white dark:bg-slate-700 dark:text-gray-100" />
+      </div>
+      <div>
+        <label class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Password</label>
+        <input type="password" id="password" required
+               class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-2
+                      focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                      bg-white dark:bg-slate-700 dark:text-gray-100" />
+      </div>
+      <div>
+        <label class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Confirm Password</label>
+        <input type="password" id="confirm" required
+               class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-2
+                      focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                      bg-white dark:bg-slate-700 dark:text-gray-100" />
+      </div>
+      <button type="submit"
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg transition">
+        Sign Up
+      </button>
+    </form>
+    <p class="text-center text-sm text-gray-600 dark:text-gray-300 mt-4">
+      Already have an account?
+      <a href="signin.html" class="text-blue-600 hover:underline">Sign In</a>
+    </p>
+  </div>
+</section>
+
+<!-- 🔽 Footer -->
+<footer class="bg-white dark:bg-slate-800 border-t py-4 text-center text-sm text-gray-600 dark:text-gray-300">
+  © 2025 RentEasy · All rights reserved
+</footer>
+
+<!-- 🌙 Dark-Mode Script -->
+<script>
+  const themeToggle = document.getElementById("themeToggle");
+  const themeIcon   = document.getElementById("themeIcon");
+  const body        = document.body;
+
+  // Load saved mode
+  if (localStorage.getItem("theme") === "dark") {
+    body.classList.add("dark");
+    themeIcon.classList.replace("fa-moon", "fa-sun");
+  }
+
+  themeToggle.addEventListener("click", () => {
+    body.classList.toggle("dark");
+    if (body.classList.contains("dark")) {
+      localStorage.setItem("theme", "dark");
+      themeIcon.classList.replace("fa-moon", "fa-sun");
+    } else {
+      localStorage.setItem("theme", "light");
+      themeIcon.classList.replace("fa-sun", "fa-moon");
+    }
+  });
+</script>
+
+<!-- 🧩 Sign-Up Form Handler (Demo only) -->
+<script>
+  document.getElementById("signupForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const name  = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const pass  = document.getElementById("password").value;
+    const conf  = document.getElementById("confirm").value;
+
+    if (pass !== conf) {
+      alert("Passwords do not match.");
+      return;
+    }
+    alert(`Welcome ${name}! Your account has been created.`);
+    e.target.reset();
+  });
+</script>
+</body>
+</html>

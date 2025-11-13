@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | RentEasy</title>
+
+  <!-- Tailwind & FontAwesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+        <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/619/619034.png" type="image/png">
+
+
+  <!-- 🌙 Dark Mode Styles -->
+  <style>
+    body.dark {
+      background-color: #0f172a;
+      color: #f1f5f9;
+      transition: background 0.3s, color 0.3s;
+    }
+    .dark .bg-white { background-color: #1e293b !important; }
+    .dark .text-gray-700 { color: #e2e8f0 !important; }
+    .dark .text-gray-600 { color: #cbd5e1 !important; }
+    .dark .border-gray-300 { border-color: #334155 !important; }
+    .dark input, .dark button { background-color: #1e293b; color: #f1f5f9; }
+  </style>
+</head>
+
+<body class="bg-gray-50 flex items-center justify-center min-h-screen transition-colors duration-300">
+
+<!-- 🌙 Navbar (with Dark Mode Toggle) -->
+<nav class="bg-white dark:bg-slate-800 shadow fixed w-full top-0 z-50">
+  <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+    <a href="index.html" class="flex items-center gap-2">
+      <img src="https://cdn-icons-png.flaticon.com/512/619/619034.png" class="w-10 h-10" alt="RentEasy">
+      <span class="font-bold text-xl text-blue-700 dark:text-blue-400">RentEasy</span>
+    </a>
+    <div class="flex items-center gap-3">
+      <!-- Dark Mode Toggle Button -->
+      <button id="themeToggle"
+              class="border px-3 py-2 rounded text-sm flex items-center gap-2 hover:bg-gray-100 dark:hover:bg-slate-700 transition">
+        <i id="themeIcon" class="fas fa-moon"></i><span>Mode</span>
+      </button>
+      <a href="signup.html"
+         class="border px-4 py-2 rounded dark:border-gray-600 dark:text-gray-100">Sign Up</a>
+    </div>
+  </div>
+</nav>
+
+<!-- 🧩 Sign-In Card -->
+<div class="bg-white dark:bg-slate-800 shadow-lg rounded-lg w-full max-w-md p-8 mt-24">
+  
+  <!-- Logo / Branding -->
+  <h1 class="text-3xl font-bold text-blue-600 dark:text-blue-400 text-center mb-6">RentEasy</h1>
+
+  <!-- Form -->
+  <form action="#" method="POST" id="signinForm" class="space-y-4">
+
+    <!-- Email Input -->
+    <div>
+      <label for="email" class="block text-gray-700 dark:text-gray-300 font-medium mb-1">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required
+        class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-600 focus:outline-none
+               dark:border-gray-600 dark:bg-slate-700 dark:text-gray-100">
+    </div>
+
+    <!-- Password Input -->
+    <div>
+      <label for="password" class="block text-gray-700 dark:text-gray-300 font-medium mb-1">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter your password" required
+        class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-600 focus:outline-none
+               dark:border-gray-600 dark:bg-slate-700 dark:text-gray-100">
+    </div>
+
+    <!-- Remember Me Checkbox -->
+    <div class="flex items-center">
+      <input type="checkbox" id="remember" class="mr-2">
+      <label for="remember" class="text-gray-600 dark:text-gray-300">Remember me</label>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded transition font-semibold">
+      Sign In
+    </button>
+
+    <!-- Links -->
+    <div class="flex justify-between text-sm text-blue-600 dark:text-blue-400">
+      <a href="#">Forgot password?</a>
+      <a href="signup.html">Sign Up</a>
+    </div>
+
+  </form>
+
+  <!-- Social Login Buttons -->
+  <div class="mt-6 space-y-2">
+    <button class="w-full py-2 px-4 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-100 dark:hover:bg-slate-700 flex items-center justify-center gap-2 transition">
+      <img src="https://img.icons8.com/color/24/google-logo.png" alt="Google"/> Sign in with Google
+    </button>
+    <button class="w-full py-2 px-4 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-100 dark:hover:bg-slate-700 flex items-center justify-center gap-2 transition">
+      <img src="https://img.icons8.com/color/24/facebook.png" alt="Facebook"/> Sign in with Facebook
+    </button>
+  </div>
+
+</div>
+
+<!-- 🌙 Dark Mode Script -->
+<script>
+  const themeToggle = document.getElementById("themeToggle");
+  const themeIcon = document.getElementById("themeIcon");
+  const body = document.body;
+
+  // Load saved theme from localStorage
+  if (localStorage.getItem("theme") === "dark") {
+    body.classList.add("dark");
+    themeIcon.classList.replace("fa-moon", "fa-sun");
+  }
+
+  themeToggle.addEventListener("click", () => {
+    body.classList.toggle("dark");
+    if (body.classList.contains("dark")) {
+      localStorage.setItem("theme", "dark");
+      themeIcon.classList.replace("fa-moon", "fa-sun");
+    } else {
+      localStorage.setItem("theme", "light");
+      themeIcon.classList.replace("fa-sun", "fa-moon");
+    }
+  });
+</script>
+
+<!-- 🧠 Sign-In Form Demo Script -->
+<script>
+  document.getElementById("signinForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+    if (!email || !password) {
+      alert("Please fill in both fields.");
+      return;
+    }
+    alert(`Welcome back, ${email}!`);
+    e.target.reset();
+  });
+</script>
+
+
+
+</body>
+</html>
